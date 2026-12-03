@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "seat": "neon",
+  "round_id": "R07",
+  "bundle_sha256": "3cd396c6da0e14101497ecf955df5a6999a73ff844b0e47cde3126d6cff68e29",
+  "rows": [
+    {
+      "row_id": "V1",
+      "score": 8,
+      "evidence": "v6-hero.png, hero-desc.txt, page.html: Distinct editorial-technical palette (#F7F6F2 paper, #0B7A55 emerald, #0C1310 dark proof band), Fraunces duotone H1 with ::after wash, 56px grid texture + radial glow, and ghost numerals (01-03) on system cards. Ships as distinctive; short of 10 because #scope/#oss repeat identical card chrome (★ ghosts) without a signature visual artifact."
+    },
+    {
+      "row_id": "V2",
+      "score": 8,
+      "evidence": "page.html: All three #systems cards (#sys-rag, #sys-review, #sys-orch) follow problem -> decision -> outcome without capability-listing. Tradeoffs remain qualitative ('a little latency', 'slow edge cases') and #sys-orch omits its engineering tradeoff (multi-provider prompt/schema maintenance), keeping it at 8 rather than 9-10."
+    },
+    {
+      "row_id": "V3",
+      "score": 8,
+      "evidence": "page.html, resume-digest.txt, hero-desc.txt: Dark proof band displays 3 owner-tagged VetoAI metrics (+~30%, −~90%, −~25%) anchored to #sys-rag and #sys-orch (note: #sys-review has no proof-band stat link; two stats point to #sys-orch), plus verifiable Resume PDF and 3 GitHub repos. Lacks inline measurement methodology or inspectable eval/repo receipts for 9-10."
+    },
+    {
+      "row_id": "V4",
+      "score": 9,
+      "evidence": "page.html, v6-hero.png: Sharp first-person voice with zero corporate filler ('production GenAI, not demos.', 'Three systems, not nine repos.', 'prompts improve against suites, not vibes', 'The 2019 Kaggle/SAS work stays off this page.', 'A human, not a headcount.', 'line by line, no hand-waving.')."
+    },
+    {
+      "row_id": "V5",
+      "score": 8,
+      "evidence": "page.html, v6-hero.png: Zero gimmick tax (no 3D/confetti/cursor toys) and strong editorial hooks. However, #term in #evals only echoes 1-line summaries already visible on the page when a user types commands, rather than serving as a memorable, inspectable Principal-level artifact."
+    },
+    {
+      "row_id": "V6",
+      "score": 8,
+      "evidence": "page.html, v6-hero.png, hero-desc.txt: Clean type rhythm, scroll-margin-top 70px/76px clearing 62px sticky nav, 7 inline SVG contact icons, emerald S favicon, focus-visible rings. Minor blemishes: in v6-hero.png (~800px) the trailing ↓ in .proofline orphans onto a second line; #term uses unescaped tout.innerHTML += tin.value and lacks overflow/max-height bounds; no OpenGraph meta tags."
+    },
+    {
+      "row_id": "V7",
+      "score": 9,
+      "evidence": "page.html, v6-hero.png, hero-desc.txt: Clear CTA hierarchy with emerald primary Download Resume, ghost Email me, persistent nav Resume button, mono .handles row with text+icon Mail/GitHub/LinkedIn links, plus repeated paths in #about and footer. Minor friction: mailto-only email (no one-click copy) and inconsistent download attr between hero/nav and footer PDF links."
+    },
+    {
+      "row_id": "V8",
+      "score": 7,
+      "evidence": "page.html (desktop+HTML only — no mobile capture in rig): Complete single-column stacking rules at 860px/560px for hero, band, grid3, eval, scope, about; stat borders flip from left to top; nav links enforce min-height:44px. Structural gaps: .photo retains justify-self:end when stacked <=860px, #term lacks overflow-x:auto/max-height, and non-nav contact links lack 44px touch targets."
+    }
+  ],
+  "top_gaps": [
+    {
+      "gap": "Replace the typing-required echo terminal (#term in #evals) with a 3-button clickable Eval & Fallback Trace Inspector (grounded in resume-digest.txt: median-of-N LLM-as-judge diff + OCR gate, OpenAI/Anthropic/Google/OSS fallback + prompt-cache token trace, hybrid Pinecone+BM25 rerank citation trace) using safe textContent and bounded scroll. Risk: synthetic logs could be mistaken for live telemetry. Mitigation: label header 'Illustrative architecture trace (VetoAI pattern)', render via textContent (eliminating innerHTML XSS), and set max-height:280px;overflow:auto. Gate: DOM query `document.querySelectorAll('#term button[data-trace]').length === 3 && getComputedStyle(document.querySelector('#term')).overflowX === 'auto' && !document.querySelector('script').textContent.includes('innerHTML')` + screenshot of #evals showing zero horizontal overflow.",
+      "rows": ["V5", "V3", "V6", "V8"],
+      "effort": "low"
+    },
+    {
+      "gap": "Add social-unfurl metadata (meta description, og:title, og:description, og:image pointing to hero.jpg), a one-click inline 'Copy' email control next to shridhar.yadav88@gmail.com in .handles, and two small layout fixes (.photo{justify-self:start} at <=860px; nowrap on 'receipts below ↓' in .proofline). Risk: extra hero control could dilute CTA hierarchy or fail in restricted clipboards. Mitigation: keep the two hero CTAs untouched, place Copy as a subtle mono button inside .handles with aria-live 'Copied' feedback and graceful fallback. Gate: DOM query `Boolean(document.querySelector('meta[property=\"og:title\"]') && document.querySelector('meta[property=\"og:image\"]') && document.querySelector('[data-copy-email]'))` + 800px screenshot confirming no orphaned ↓ in .proofline and left-aligned stacked .photo.",
+      "rows": ["V7", "V6", "V8"],
+      "effort": "low"
+    },
+    {
+      "gap": "Add automated 375x812 and 800x900 mobile/tablet Playwright captures to the verification rig and enforce 44px touch targets on .handles and footer links below 560px (closing the desktop+HTML-only V8 blind spot). Risk: adds ~2-3s to build/audit runs and may surface minor mobile spacing tweaks. Mitigation: run headless mobile capture alongside existing desktop shot with automated overflow/tap-target assertions. Gate: command producing `v7-mobile-375.png` where `document.documentElement.scrollWidth <= window.innerWidth` and every visible link in `.handles` and `footer` has `getBoundingClientRect().height >= 44` at 375x812.",
+      "rows": ["V8", "V6"],
+      "effort": "low"
+    },
+    {
+      "gap": "BOLD DIRECTION CHANGE: Add an interactive inline-SVG Architecture & Tradeoff Map inside #systems (3 tabs: Hybrid Legal RAG, 10-Stage Role-Locked Review, Multi-Provider Orchestration) visualizing the exact seams from resume-digest.txt (Pinecone dense + ES BM25 -> neural rerank -> sentence citations; 10-stage role-lock -> QA self-correction -> low-confidence human escalation; ratio router -> fallback chain + prompt cache + per-request token tracer) and add an explicit Tradeoff line to #sys-orch (cross-provider prompt/schema normalization overhead). Risk: plain visual clutter, SaaS-template diagram feel, or unreadable text on narrow screens; also risk of over-claiming unverified metrics. Mitigation: minimal 6-8 node editorial SVG in existing paper/emerald/ink tokens with Geist Mono labels, single active tab to preserve vertical rhythm, and zero invented numbers beyond resume-digest.txt. Gate: DOM query `document.querySelectorAll('#systems [role=\"tab\"]').length === 3 && document.querySelectorAll('#systems svg.arch-diagram').length >= 1 && /tradeoff/i.test(document.querySelector('#sys-orch').textContent)` + 1280px and 375px screenshots of #systems confirming legible labels and zero clipping.",
+      "rows": ["V1", "V2", "V5", "V3"],
+      "effort": "medium"
+    },
+    {
+      "gap": "Upgrade #oss cards and production claims with verifiable receipts: add a concise collapsible `<details>` 'How these numbers were measured' note under #systems (referencing only resume-digest.txt methods: golden datasets, median-of-N LLM-as-judge, per-request token accounting) and expand each #oss card (task-router, perf-gate, advanced-rag-gepa-optimization) by one concrete line mapping it to the production pattern it proves. Risk: bloats card height or tempts inventing unverified benchmark numbers. Mitigation: cap each OSS card to 2 tight lines with zero invented metrics and collapse methodology by default so scannability stays intact. Gate: DOM query `document.querySelector('#systems details.methodology') !== null && Array.from(document.querySelectorAll('#oss .card')).every(c => c.querySelectorAll('p').length >= 2)` + desktop screenshot of #oss confirming aligned 3-column card heights.",
+      "rows": ["V3", "V2"],
+      "effort": "medium"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "seat": "sol",
+  "round_id": "R07",
+  "bundle_sha256": "3cd396c6da0e14101497ecf955df5a6999a73ff844b0e47cde3126d6cff68e29",
+  "rows": [
+    {
+      "row_id": "V1",
+      "score": 8,
+      "evidence": "hero-desc.txt and page.html: The duotone Fraunces H1, fine grid, and emerald accents make the hero distinctive. Ghost numerals reinforce the sequence of the three systems, though the repeated card layout is familiar."
+    },
+    {
+      "row_id": "V2",
+      "score": 7,
+      "evidence": "page.html: Legal RAG reads as a decision, with a retrieval failure, a hybrid approach, a latency tradeoff, and a relevance outcome. Contract review names the throughput cost of human escalation but gives no measured outcome. Orchestration has two measured outcomes but leaves its tradeoff unstated."
+    },
+    {
+      "row_id": "V3",
+      "score": 8,
+      "evidence": "page.html: The three VetoAI-tagged metrics link to the relevant cards: relevance to RAG, failures and spend to orchestration. The résumé and three OSS repos are linked, but those links do not independently verify the production metrics. resume-digest.txt corroborates the figures without supplying baselines or measurement windows."
+    },
+    {
+      "row_id": "V4",
+      "score": 8,
+      "evidence": "page.html: “Production GenAI, not demos” and the line-by-line eval review make the voice specific and recognizable. “Systems that prove Principal bar” is hiring jargon, and the eval section shifts back into a capability list."
+    },
+    {
+      "row_id": "V5",
+      "score": 7,
+      "evidence": "hero-desc.txt: “Production GenAI, not demos” paired with three production outcomes gives a hiring manager a clear hook to remember. page.html: The faux terminal repeats existing copy instead of showing engineering judgment, so the interaction adds more novelty than value."
+    },
+    {
+      "row_id": "V6",
+      "score": 8,
+      "evidence": "hero-desc.txt: The desktop hero has a clear type hierarchy and no reported overflow. page.html: Sections have 70px scroll margins and system cards have 76px, both above the 62px sticky nav. Seven contact SVGs and the emerald S favicon are present. The terminal has no explicit overflow handling for long echoed commands."
+    },
+    {
+      "row_id": "V7",
+      "score": 9,
+      "evidence": "hero-desc.txt and page.html: Résumé is the clear primary hero action, Email is secondary, and GitHub and LinkedIn have text-plus-icon links. Sticky nav and footer repeat the hiring paths without introducing a competing action. The bundle shows the link wiring, not a verified PDF download."
+    },
+    {
+      "row_id": "V8",
+      "score": 7,
+      "evidence": "Evidence: desktop+HTML only. page.html: Hero, proof band, system cards, evals, and About stack at 860px; Scope reaches one column at 560px. Nav links have 44px minimum heights, but hero CTAs and inline contact links lack that guarantee. The terminal has neither explicit wrapping for unbroken strings nor a contained horizontal scroll rule."
+    }
+  ],
+  "top_gaps": [
+    {
+      "gap": "Replace the faux terminal with a static eval example; it currently repeats the page and renders typed text as HTML. Risk: a static example could still be mistaken for a production trace. Mitigation: show one plainly labeled illustrative check based on the documented golden-set or OCR gates, with no client data or invented results. Gate: `document.querySelector('#evals #tin') === null && document.querySelector('#evals [data-example] figcaption').textContent.includes('Illustrative')` returns true.",
+      "rows": ["V5", "V6", "V8"],
+      "effort": "low"
+    },
+    {
+      "gap": "Make the hero and footer hiring links at least 44px tall on narrow layouts. Risk: full-size targets could turn the contact line into a bulky block. Mitigation: keep the labels compact and let the link groups wrap while the résumé retains visual priority. Gate: in a 390px browser viewport, `[...document.querySelectorAll('.cta a, .handles a, footer a')].every(a => a.getBoundingClientRect().height >= 44) && document.documentElement.scrollWidth === innerWidth` returns true.",
+      "rows": ["V6", "V7", "V8"],
+      "effort": "low"
+    },
+    {
+      "gap": "Add measurement notes at the relevance, failure, and spend claims: what changed, what it was compared against, and over what window, where approved for release. Risk: disclosing sensitive operating data or implying precision the source does not support. Mitigation: use only approved definitions and ranges, label employer-reported results, and mark undisclosed details explicitly rather than guessing. Gate: `document.querySelectorAll('#systems [data-metric-method][data-baseline][data-window]').length === 3` and each note visibly states a definition, baseline, and window or an explicit disclosure limit.",
+      "rows": ["V2", "V3"],
+      "effort": "medium"
+    },
+    {
+      "gap": "BOLD: Turn the three equal-weight system cards into one diagram-led contract-review case study plus two compact supporting cases. Show where role-lock constrains the workflow, where QA can self-correct, and where a human takes over. Risk: the featured case has no measured outcome in the digest, and the diagram could make the page longer while burying stronger quantified evidence. Mitigation: retain the proof band, use a small accessible diagram labeled conceptual, and show the throughput tradeoff without manufacturing a number. Gate: `document.querySelector('#systems #sys-review figure figcaption').textContent.includes('Conceptual')` returns true, and the figure screenshot region shows role-lock, QA self-correction, and human escalation without relying on color.",
+      "rows": ["V1", "V2", "V4", "V5"],
+      "effort": "high"
+    }
+  ]
+}

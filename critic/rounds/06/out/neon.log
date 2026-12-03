@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "seat": "neon",
+  "round_id": "R06",
+  "bundle_sha256": "0781030ae4223cbc817f12cb5a4e24431960fa17f35d65a462703b85651afbec",
+  "rows": [
+    {
+      "row_id": "V1",
+      "score": 8,
+      "evidence": "page.html + v5-hero.png: Fraunces duotone H1 ('Shridhar' + span.ac 'Yadav'), 56px repeating-linear-gradient grid + emerald radial wash on .hero, #0B7A55/#0C1310/#6EE7B7 palette, 8px offset photo shadow, and .card .ghost numerals (01-03) read distinctive; docked from 9-10 because h1 .ac::after uses z-index:-1 without isolation:isolate/z-index:0 on h1 .ac, causing the emerald underline wash to paint behind .hero's var(--paper) background (confirmed absent in v5-hero.png), and #oss reuses generic '★' in .card .ghost."
+    },
+    {
+      "row_id": "V2",
+      "score": 8,
+      "evidence": "page.html (#systems, #evals) + resume-digest.txt: Card 01 ('Grounded legal RAG') hits problem→decision→qualitative tradeoff→outcome (+~30% relevance); card 03 ('Provider orchestration') hits problem→decision→outcome (−90% failures, −25% spend) but omits the cross-provider parity tradeoff; card 02 ('Agentic contract review') skips an explicit problem statement and tradeoff and ends on an unquantified outcome ('court-ready redlines with controlled risk'); #evals ul.tight slips into a 6-bullet capability list."
+    },
+    {
+      "row_id": "V3",
+      "score": 8,
+      "evidence": "page.html (.band, #oss, nav/footer) + resume-digest.txt: All three .band a.stat blocks carry .own tags ('VetoAI · legal RAG', 'VetoAI · orchestration', 'VetoAI · cost control'), quantified outcomes, and anchor to #systems, backed by Resume_Shridhar_Yadav.pdf and 3 GitHub repo links (task-router, perf-gate, advanced-rag-gepa-optimization); held back from 9-10 because all 3 a.stat links target generic #systems instead of card-level IDs, and .band/.proofline/card 03 drop the '~' approximate qualifier on −90%/−25% that appears in resume-digest.txt ('−~90% failures, −~25% spend')."
+    },
+    {
+      "row_id": "V4",
+      "score": 9,
+      "evidence": "page.html (header.hero, #systems, #evals, #oss, #about, footer): Sharp first-person voice with zero corporate filler—'Principal AI Engineer — production GenAI, not demos.', 'Three systems, not nine repos.', 'prompts improve against suites, not vibes', 'The 2019 Kaggle/SAS work stays off this page.', and 'I review eval reports the way I review code — line by line, no hand-waving.'; held back from 10 by the leaked meta-tag 'v5 council-built' in footer and slightly generic opening in #about ('standards, mentoring, cross-team delivery')."
+    },
+    {
+      "row_id": "V5",
+      "score": 8,
+      "evidence": "page.html (#evals .term, script) + v5-hero.png: Zero 3D/confetti/cursor gimmick tax and strong memorable editorial hooks ('production GenAI, not demos', dark proof band, line-by-line eval review); docked from 9-10 because #evals leads with 'Try it live:' then presents .term as a 5-key canned dictionary echo (whoami/systems/evals/oss/contact) instead of an eval-harness diff artifact, and appends raw tin.value via tout.innerHTML+= (HTML/XSS injection on < input)."
+    },
+    {
+      "row_id": "V6",
+      "score": 7,
+      "evidence": "page.html + v5-hero.png + hero-desc.txt: Clean type rhythm, 62px sticky nav with section{scroll-margin-top:70px}, emerald S SVG favicon, and 7/7 inline SVG contact icons; docked to 7 for four concrete craft/hygiene bugs: (1) h1 .ac::after underline wash is invisible behind .hero in v5-hero.png due to missing stacking context, (2) .handles a wraps mid-link in v5-hero.png leaving an orphaned LinkedIn icon at line end, (3) .term input{outline:0} overrides input:focus-visible{outline:2px solid var(--accent)} by later source order, breaking keyboard focus, and (4) tout.innerHTML+= allows raw HTML injection plus external links omit rel='noopener noreferrer'."
+    },
+    {
+      "row_id": "V7",
+      "score": 9,
+      "evidence": "page.html (nav, .cta, .handles, #about, footer) + v5-hero.png: Clear single primary CTA (.btn.acc 'Download Resume'), secondary .btn.ghost 'Email me' with envelope SVG, text+icon mail/GitHub/LinkedIn links in .handles and #about, plus sticky nav Resume button and footer paths; minor friction from .handles a wrapping mid-link in v5-hero.png, inconsistent download attribute between hero/nav vs footer Resume PDF, and missing target='_blank' rel='noopener noreferrer' on external links."
+    },
+    {
+      "row_id": "V8",
+      "score": 5,
+      "evidence": "desktop+HTML only (page.html CSS media queries): Single-column stacking rules exist at 860px (.hero .wrap, .band .wrap, .grid3, .eval, .about) and 560px (.scope), but responsive rules are incomplete: (1) nav .wrap (height:62px;gap:26px; 7 flex items) has zero mobile media query/wrap/scroll rule and will overflow <560px, (2) touch targets are <44px (.btn ~40px, nav a.l and .handles/footer links ~22px), (3) .band .stat retains desktop border-left and padding-left:28px when stacked to 1fr (misaligning stats 2-3 vs :first-child), (4) .photo keeps justify-self:end when stacked, and (5) .term lacks overflow-x:auto/overflow-wrap:anywhere/max-height so 60-char mono lines overflow narrow viewports."
+    }
+  ],
+  "top_gaps": [
+    {
+      "gap": "Complete mobile responsive CSS (nav overflow handling, 44px+ touch targets, stacked .band .stat borders, .photo alignment, and .term overflow containment). risk: wrapping sticky nav links can push nav height past 62px and occlude anchored sections, or aggressive padding on mobile links can trigger horizontal overflow. mitigation: keep mobile nav single-row via overflow-x:auto;scrollbar-width:none (or raise section scroll-margin-top at <=640px), apply min-height:44px;display:inline-flex;align-items:center to .btn and nav/contact/footer links without widening containers, switch .stat to border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:20px 0 and .photo to justify-self:start at <=860px, and add overflow-x:auto;overflow-wrap:anywhere;max-height:320px;overflow-y:auto to .term. gate: Playwright check at 375x812 and 860x900 asserting document.documentElement.scrollWidth <= window.innerWidth, nav.getBoundingClientRect().height <= 70, every nav a and .btn has height >= 44px, stacked .stat elements share identical left offset, and .term.scrollWidth <= .term.clientWidth after running 'oss'.",
+      "rows": ["V8", "V6"],
+      "effort": "low"
+    },
+    {
+      "gap": "Fix hero/hygiene bugs: h1 .ac::after stacking context, .handles a mid-link icon wrap, .term innerHTML injection + :focus-visible override, external link rel/target, and leaked 'v5 council-built' footer copy. risk: adding z-index to h1 .ac without isolating stacking can still hide ::after or layer it over text; nowrap on long .handles links can overflow 375px viewports; dropping outline:0 on .term input can flash focus rings on mouse click. mitigation: set isolation:isolate on h1 .ac so ::after (z-index:-1) renders between .hero and 'Yadav'; style .handles as display:flex;flex-wrap:wrap;gap:6px 12px with white-space:nowrap on .handles a; replace tout.innerHTML+= with DOM nodes using textContent; replace .term input{outline:0} with .term input:focus:not(:focus-visible){outline:none}; remove 'v5 council-built' from footer and add target='_blank' rel='noopener noreferrer' on external links. gate: hero screenshot + DOM check asserting getComputedStyle(document.querySelector('h1 .ac')).isolation === 'isolate' and visible emerald wash pixels under 'Yadav', every .handles a has getClientRects().length === 1, submitting '<b>x</b>' into #tin creates zero <b> nodes in #tout, keyboard-tabbing to #tin produces outlineStyle !== 'none', and !document.querySelector('footer').textContent.includes('council-built').",
+      "rows": ["V1", "V6", "V4", "V7"],
+      "effort": "low"
+    },
+    {
+      "gap": "Tighten systems proof and evals authenticity: add explicit problem/tradeoff framing to #systems cards 02-03, restore '~' qualifiers to match resume-digest.txt, link .band a.stat items to card-specific IDs, and replace the canned whoami terminal with an illustrative eval-harness regression diff. risk: adding tradeoffs or eval output can introduce unverified numbers not in resume-digest.txt, or bloat card copy into uneven .grid3 heights. mitigation: state tradeoffs qualitatively where resume-digest.txt lacks numbers (10-stage latency/human-escalation throughput for contract review; cross-provider prompt/schema parity for orchestration), align all numbers verbatim to resume-digest.txt (+~30%, −~90%, −~25%), add id='sys-rag'/'sys-contract'/'sys-orch' with scroll-margin-top:70px, and clearly label any eval-diff snippet as an illustrative harness format. gate: automated check verifying every numeric claim in page.html matches resume-digest.txt, each .band a.stat href resolves to a card-specific #sys-* node, and all three #systems .card heights stay within 40px of each other at 1280px desktop.",
+      "rows": ["V2", "V3", "V5"],
+      "effort": "low"
+    }
+  ]
+}
