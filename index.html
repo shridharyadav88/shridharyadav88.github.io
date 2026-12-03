@@ -156,6 +156,9 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
  a[href^="http"]:after{content:" (" attr(href) ")";font-size:11px}
  .card,.eval{break-inside:avoid}
 }
+.sysdiagram{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:20px 20px 12px;overflow-x:auto}
+.sysdiagram svg{min-width:560px;width:100%;height:auto;display:block}
+.sysdiagram .cap{font-size:12.5px;color:var(--muted);margin:10px 4px 6px}
 </style>
 </head>
 <body>
@@ -212,6 +215,30 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <div class="card" id="sys-rag"><span class="ghost">01</span><div class="tag">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p><b>Problem:</b> pure-vector recall broke on long case files.</p><p><b>Decision:</b> hybrid Pinecone dense + ES BM25 with neural rerank, plus sentence-level citations.</p><p><b>Tradeoff:</b> one extra retrieval pass per query in exchange for large recall gains.</p><p class="out"><b>Outcome:</b> +~30% relevance; every answer traceable to source.</p></div>
 <div class="card" id="sys-review"><span class="ghost">02</span><div class="tag">Agents · 10 stages</div><h3>Agentic contract review</h3><p><b>Problem:</b> human review of every clause doesn't scale across large matters.</p><p><b>Decision:</b> ten stages from extraction to redline, role-locked so the agent never negotiates against our own side, with QA self-correction and human escalation on low confidence.</p><p><b>Tradeoff:</b> role-lock + human review slow edge cases to keep risk down.</p><p class="out"><b>Outcome:</b> court-ready redlines with controlled risk.</p></div>
 <div class="card" id="sys-orch"><span class="ghost">03</span><div class="tag">Reliability · Cost</div><h3>Provider orchestration</h3><p><b>Problem:</b> any single provider can fail or throttle mid-matter.</p><p><b>Decision:</b> ratio-based routing with automatic fallback across OpenAI / Anthropic / Google / OSS: tiered models + prompt caching, per-request token tracing.</p><p><b>Tradeoff:</b> more integrations to maintain, and hard queries cost more than cached repeats.</p><p class="out"><b>Outcome:</b> −~90% provider failures, −~25% spend, with unit economics visible per customer.</p></div>
+</div>
+<div class="sysdiagram">
+<svg viewBox="0 0 720 190" role="img" aria-label="Flagship RAG loop: query, hybrid retrieval, neural rerank, cited answer">
+<title>Flagship grounded-RAG loop</title>
+<desc>Query fans out to Pinecone dense and ES BM25 retrieval, merges, passes neural rerank, and returns a cited answer with about 30 percent higher relevance.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B7A55"/></marker></defs>
+<g font-family="'Geist Mono',monospace" font-size="12" fill="#101418">
+<rect x="16" y="62" width="104" height="56" rx="10" fill="#fff" stroke="rgba(16,20,24,.25)"/>
+<text x="68" y="94" text-anchor="middle">Query</text>
+<line x1="120" y1="90" x2="156" y2="90" stroke="#0B7A55" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="160" y="62" width="190" height="56" rx="10" fill="#fff" stroke="rgba(16,20,24,.25)"/>
+<text x="255" y="86" text-anchor="middle">Hybrid retrieval</text>
+<text x="255" y="103" text-anchor="middle" font-size="10.5" fill="#5b6570">Pinecone dense + ES BM25</text>
+<line x1="350" y1="90" x2="386" y2="90" stroke="#0B7A55" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="390" y="62" width="130" height="56" rx="10" fill="#fff" stroke="rgba(16,20,24,.25)"/>
+<text x="455" y="86" text-anchor="middle">Neural rerank</text>
+<text x="455" y="103" text-anchor="middle" font-size="10.5" fill="#5b6570">+ citations</text>
+<line x1="520" y1="90" x2="556" y2="90" stroke="#0B7A55" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="560" y="62" width="144" height="56" rx="10" fill="rgba(11,122,85,.07)" stroke="#0B7A55"/>
+<text x="632" y="86" text-anchor="middle">Cited answer</text>
+<text x="632" y="103" text-anchor="middle" font-size="10.5" fill="#0B7A55">+~30% relevance</text>
+</g>
+</svg>
+<p class="cap">The flagship loop: every answer traceable to source.</p>
 </div>
 </section>
 
@@ -280,8 +307,8 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 
 <footer><div class="wrap">
 <span class="big">Let's ship something reliable.</span>
-<span><a href="Resume_Shridhar_Yadav.pdf" download>Resume PDF</a> · <a rel="me" href="https://github.com/shridharyadav88">GitHub</a> · <a rel="me" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · <time datetime="2026-12-03">Updated December 3, 2026</time> · v22</span>
-<span class="colophon">Iterated 22 times — every number traceable to the resume.</span>
+<span><a href="Resume_Shridhar_Yadav.pdf" download>Resume PDF</a> · <a rel="me" href="https://github.com/shridharyadav88">GitHub</a> · <a rel="me" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · <time datetime="2026-12-03">Updated December 3, 2026</time> · v23</span>
+<span class="colophon">Iterated 23 times — every number traceable to the resume.</span>
 </div></footer>
 <script>
 const tin=document.getElementById('tin'),tout=document.getElementById('tout');
