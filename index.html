@@ -73,6 +73,12 @@ section{padding:64px 0 8px;scroll-margin-top:70px}
 ::selection{background:rgba(11,122,85,.22)}
 a:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .icon{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
+.hero{isolation:isolate}
+.card{scroll-margin-top:76px}
+nav .wrap a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:560px){nav a.l{display:none}nav .wrap{gap:12px}}
+@media(max-width:860px){.stat,.stat:first-child{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}.stat:first-child{border-top:0}}
+@media(min-width:561px){.sub b{white-space:nowrap}}
 .kicker{font-family:'Geist Mono',monospace;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h2{font-family:'Fraunces',serif;font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.01em;margin:8px 0}
 .lead{color:var(--muted);font-size:17.5px;margin:0 0 26px;max-width:44em}
@@ -132,7 +138,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <a class="btn acc" href="Resume_Shridhar_Yadav.pdf" download>Download Resume</a>
 <a class="btn ghost" href="mailto:shridhar.yadav88@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email me</a>
 </div>
-<p class="proofline mono">+~30% relevance · −90% provider failures · −25% spend — measured in production, receipts below ↓</p>
+<p class="proofline mono">+~30% relevance · −~90% provider failures · −~25% spend — measured in production, receipts below ↓</p>
 <p class="handles"><a href="mailto:shridhar.yadav88@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>shridhar.yadav88@gmail.com</a> · <a href="https://github.com/shridharyadav88"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/shridharyadav88</a> · <a href="https://www.linkedin.com/in/shridharyadav/"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>linkedin.com/in/shridharyadav</a> · Pune, India</p>
 </div>
 <div class="photo">
@@ -141,9 +147,9 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 </div>
 </div>
 <div class="band"><div class="wrap">
-<a class="stat" href="#systems"><span class="own">VetoAI · legal RAG</span><div class="n">+~30%</div><div class="d">relevance lift on long legal docs — hybrid retrieval + rerank + sentence citations</div></a>
-<a class="stat" href="#systems"><span class="own">VetoAI · orchestration</span><div class="n">−90%</div><div class="d">provider-related failures — orchestration + automatic fallback chains</div></a>
-<a class="stat" href="#systems"><span class="own">VetoAI · cost control</span><div class="n">−25%</div><div class="d">inference spend — tiered routing + prompt caching + per-request tracing</div></a>
+<a class="stat" href="#sys-rag"><span class="own">VetoAI · legal RAG</span><div class="n">+~30%</div><div class="d">relevance lift on long legal docs — hybrid retrieval + rerank + sentence citations</div></a>
+<a class="stat" href="#sys-orch"><span class="own">VetoAI · orchestration</span><div class="n">−~90%</div><div class="d">provider-related failures — orchestration + automatic fallback chains</div></a>
+<a class="stat" href="#sys-orch"><span class="own">VetoAI · cost control</span><div class="n">−~25%</div><div class="d">inference spend — tiered routing + prompt caching + per-request tracing</div></a>
 </div></div>
 </header>
 
@@ -153,9 +159,9 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <h2>Three systems, not nine repos.</h2>
 <p class="lead">Problem → decision → tradeoff → outcome. No demo-ware.</p>
 <div class="grid3">
-<div class="card"><span class="ghost">01</span><div class="tag">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p>Pure-vector recall broke on long case files, so I chose hybrid Pinecone dense + ES BM25 with neural rerank — trading a little latency for large recall gains — plus sentence-level citations.</p><p class="out"><b>Outcome:</b> +~30% relevance; every answer traceable to source.</p></div>
-<div class="card"><span class="ghost">02</span><div class="tag">Agents · 10 stages</div><h3>Agentic contract review</h3><p>Ten stages from clause extraction to redline, role-locked so the agent never negotiates against our own side — QA self-correction with human escalation on low confidence.</p><p class="out"><b>Outcome:</b> court-ready redlines with controlled risk.</p></div>
-<div class="card"><span class="ghost">03</span><div class="tag">Reliability · Cost</div><h3>Provider orchestration</h3><p>Single-provider outages were the top incident class, so I built ratio-based routing with automatic fallback across OpenAI / Anthropic / Google / OSS — tiered models + prompt caching, per-request token tracing.</p><p class="out"><b>Outcome:</b> −90% provider failures, −25% spend — unit economics visible per customer.</p></div>
+<div class="card" id="sys-rag"><span class="ghost">01</span><div class="tag">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p>Pure-vector recall broke on long case files, so I chose hybrid Pinecone dense + ES BM25 with neural rerank — trading a little latency for large recall gains — plus sentence-level citations.</p><p class="out"><b>Outcome:</b> +~30% relevance; every answer traceable to source.</p></div>
+<div class="card" id="sys-review"><span class="ghost">02</span><div class="tag">Agents · 10 stages</div><h3>Agentic contract review</h3><p>Ten stages from clause extraction to redline, role-locked so the agent never negotiates against our own side — QA self-correction with human escalation on low confidence.</p><p class="out"><b>Outcome:</b> court-ready redlines with controlled risk. Tradeoff is throughput: role-lock + human review slow edge cases to keep risk down.</p></div>
+<div class="card" id="sys-orch"><span class="ghost">03</span><div class="tag">Reliability · Cost</div><h3>Provider orchestration</h3><p>To cut provider-related failures, I built ratio-based routing with automatic fallback across OpenAI / Anthropic / Google / OSS — tiered models + prompt caching, per-request token tracing.</p><p class="out"><b>Outcome:</b> −~90% provider failures, −~25% spend — unit economics visible per customer.</p></div>
 </div>
 </section>
 
@@ -182,7 +188,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <div class="scope" style="margin-top:22px">
 <div class="card"><div class="tag">Manager</div><p style="margin-top:8px"><b>Eng Manager, VetoAI</b> — owned the GenAI platform: research, drafting, translation, contract review.</p></div>
 <div class="card"><div class="tag">Multiplier</div><p style="margin-top:8px"><b>Mentored engineers;</b> set evals-first, observable, cost-aware team standards.</p></div>
-<div class="card"><div class="tag">Migration</div><p style="margin-top:8px"><b>Led AWS→GCP migration</b> behind a cloud-agnostic abstraction — no feature freeze.</p></div>
+<div class="card"><div class="tag">Migration</div><p style="margin-top:8px"><b>Led the AWS→GCP storage migration</b> behind a cloud-agnostic abstraction.</p></div>
 <div class="card"><div class="tag">Now</div><p style="margin-top:8px"><b>Turing:</b> interview pipelines, coding challenges, scoring rubrics — eval consistency at hiring scale.</p></div>
 </div>
 </section>
@@ -206,7 +212,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <li><b>AI/ML Engineering Manager, VetoAI</b> <span class="w">— Mar 2025–Jul 2026</span><p>Owned GenAI for legal research, drafting, translation, contract review (LangChain/LangGraph, multi-provider). Led the team; mentored engineers; set evals-first delivery standards.</p></li>
 <li><b>Senior Specialist – Data Science | GenAI, LTIMindtree</b> <span class="w">— Dec 2023–Mar 2025</span><p>Enterprise RAG (Azure OpenAI + AI Search), +3–4% correctness, cost-aware routing.</p></li>
 <li><b>Senior Lead Data Scientist, CDK Global</b> <span class="w">— 2022–2023</span><p>Custom LLM, defect triage + LIME explainability, price model MAPE 14%.</p></li>
-<li><b>2010–2021: Mancorp · Cognizant · SCI · Tech Mahindra · Infosys</b><p>ML/DS foundations — OCR 78%, call-avoidance models, analytics pipelines.</p></li>
+<li><b>2010–2021: Mancorp · Cognizant · SCI · Tech Mahindra · Infosys</b><p>ML/DS foundations — OCR 78%, call-avoidance actions, analytics pipelines.</p></li>
 <li><b>Education &amp; certs</b><p>MS ITM (BI &amp; Analytics), UT Dallas 2016 · BE IT, Pune 2010 · AWS ML Specialty 2023 · 1st place, Tesco Marketing Effectiveness.</p></li>
 </ul>
 </section>
@@ -223,7 +229,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 
 <footer><div class="wrap">
 <span class="big">Let's ship something reliable.</span>
-<span><a href="Resume_Shridhar_Yadav.pdf">Resume PDF</a> · <a href="https://github.com/shridharyadav88">GitHub</a> · <a href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · v5 council-built</span>
+<span><a href="Resume_Shridhar_Yadav.pdf">Resume PDF</a> · <a href="https://github.com/shridharyadav88">GitHub</a> · <a href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · v6</span>
 </div></footer>
 <script>
 const tin=document.getElementById('tin'),tout=document.getElementById('tout');
