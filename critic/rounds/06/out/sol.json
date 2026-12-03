@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "seat": "sol",
+  "round_id": "R06",
+  "bundle_sha256": "0781030ae4223cbc817f12cb5a4e24431960fa17f35d65a462703b85651afbec",
+  "rows": [
+    {
+      "row_id": "V1",
+      "score": 8,
+      "evidence": "page.html: Fraunces h1 and emerald h1 .ac give the name a distinct silhouette; .hero layers two 56px repeating grid gradients, and .photo img repeats the emerald accent in an offset shadow. #systems .card .ghost numbers 01–03 make the three cases read as an ordered set. hero-desc.txt confirms the desktop treatment and underline wash; the recurring white-card layout is less distinctive than the hero."
+    },
+    {
+      "row_id": "V2",
+      "score": 7,
+      "evidence": "page.html: #systems ties a pure-vector recall failure to dense + BM25 retrieval and reranking, with a latency cost and a relevance lift. Provider orchestration ties outages to ratio-based routing and fallbacks, with two measured outcomes but no explicit tradeoff. Contract review names role locking, QA and escalation, but leaves the initiating problem implicit and ends at 'court-ready redlines with controlled risk.' The latency tradeoff is not quantified."
+    },
+    {
+      "row_id": "V3",
+      "score": 7,
+      "evidence": "page.html: .band .stat .own attributes the relevance, failure and spend figures to the corresponding VetoAI work, but all three .stat links land at #systems rather than the relevant case. #oss links three named repos, and .cta a[download] points to the resume PDF; neither establishes the production baselines or measurement windows. resume-digest.txt supports the magnitudes as approximate, including the failure and spend reductions that the page presents without approximation."
+    },
+    {
+      "row_id": "V4",
+      "score": 8,
+      "evidence": "page.html: .role says 'production GenAI, not demos'; the first systems card says 'I chose' and names the alternative that failed; #about .lead says 'I review eval reports the way I review code — line by line, no hand-waving.' These are specific and personal, but 'Systems that prove Principal bar' and 'eval consistency at hiring scale' read more like positioning than lived detail."
+    },
+    {
+      "row_id": "V5",
+      "score": 7,
+      "evidence": "hero-desc.txt: 'production GenAI, not demos' followed by the dark three-metric band gives a hiring manager a concise hook to remember. page.html: there is no 3D, confetti or cursor effect, but the #tin Enter handler makes the reader type commands to reveal canned summaries of material already on the page. That interaction adds friction without adding evidence."
+    },
+    {
+      "row_id": "V6",
+      "score": 8,
+      "evidence": "page.html: .wrap sets a 1120px alignment column, section uses consistent 64px top spacing, and h1/h2 use clamp() for type rhythm. section{scroll-margin-top:70px} leaves 8px beyond the 62px sticky nav at the desktop layout. The seven contact SVGs are in .cta, .handles and .about, and link[rel='icon'] embeds the emerald S. hero-desc.txt reports 7/7 icons drawn and no desktop hero overflow; it does not verify lower-page rendering."
+    },
+    {
+      "row_id": "V7",
+      "score": 8,
+      "evidence": "page.html: .cta gives .btn.acc[download] primary weight and .btn.ghost[href^='mailto:'] secondary weight; .handles gives GitHub and LinkedIn visible text plus SVG marks. The sticky nav repeats Resume, and footer links cover all four paths. The one-click resume path is specified in markup, but Resume_Shridhar_Yadav.pdf is not in the supplied bundle, so successful delivery is unverified."
+    },
+    {
+      "row_id": "V8",
+      "score": 5,
+      "evidence": "desktop+HTML only. page.html: at 860px, .hero .wrap, .band .wrap, .grid3, .eval and .about stack, while .scope goes to two columns and then one at 560px. nav .wrap remains a fixed-height flex row with 26px gaps and no narrow-screen adaptation. Neither nav a.l nor .btn has a 44px minimum target rule, and .term/#tout has no explicit long-token wrapping or overflow containment. No device shot was supplied."
+    }
+  ],
+  "top_gaps": [
+    {
+      "gap": "Make the narrow-screen nav and hiring controls usable. Risk: the unadapted sticky row can push links or Resume off-screen, and enlarging or wrapping the nav can hide section headings on hash navigation. Mitigation: use a compact narrow-screen nav that preserves access to every destination, give visible hiring and nav controls at least 44px target height, and keep the anchor offset larger than the actual sticky header. Gate: at viewport widths 320, 375, 560 and 860px, assert document.documentElement.scrollWidth <= innerWidth, use getBoundingClientRect() to verify visible nav and .cta controls fit and meet the target height, then click nav a[href='#systems'] and verify #systems starts below nav after scrolling settles.",
+      "rows": ["V8", "V6", "V7"],
+      "effort": "medium"
+    },
+    {
+      "gap": "Replace the command terminal with a static, wrapping eval summary. Risk: the current #tin handler appends raw input through innerHTML, and long input can also widen the grid; removing the panel without a replacement would leave the 'Try it live' promise dangling. Mitigation: keep only factual, readable eval content in the panel, remove the prompt and parser, and allow long tokens to wrap. Gate: assert document.querySelector('#tin') === null, confirm #evals no longer says 'Try it live', and at 320px assert the replacement panel's scrollWidth does not exceed its clientWidth.",
+      "rows": ["V5", "V8"],
+      "effort": "low"
+    },
+    {
+      "gap": "Send each proof stat to its supporting case and tighten the claim there. Risk: three identical #systems destinations make readers hunt for evidence, while invented baselines or latency costs would overstate what the digest supports. Mitigation: give legal RAG and provider orchestration stable card IDs, route the two orchestration stats to the same card, preserve approximate magnitudes, and add a baseline, window or tradeoff only if documented. Gate: resolve every .band a.stat hash to a #systems .card and verify that card contains the clicked stat's metric; compare the case claims against resume-digest.txt and require a source for any new number before shipping.",
+      "rows": ["V3", "V2"],
+      "effort": "low"
+    }
+  ]
+}

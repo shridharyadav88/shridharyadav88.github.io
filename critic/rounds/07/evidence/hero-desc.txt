@@ -1,0 +1,13 @@
+# v6-hero.png — probe-viewed description (rounds 05/07)
+Sticky nav (S.Yadav brand, 5 links, black Resume button). Hero: mono pill
+'OPEN TO PRINCIPAL ROLES · PUNE / REMOTE' with green dot; serif H1 'Shridhar'
+black + 'Yadav' emerald with underline wash; bold role line 'Principal AI
+Engineer — production GenAI, not demos.'; gray sub with bold 'reliable ·
+measurable · cost-controlled'; CTAs: emerald 'Download Resume' + white
+'Email me' with envelope icon; mono micro-proof '+~30% relevance · −~90%
+failures · −~25% spend — measured in production, receipts below ↓'; mono
+contact row with mail/GitHub/LinkedIn icons + Pune, India. Right: studio
+photo in rounded frame with emerald offset shadow + chips (Turing·now,
+ex-VetoAI, AWS ML Specialty). Below fold (DOM-verified, not in crop): dark
+band, 3 owner-tagged stats linking to #sys-rag/#sys-review/#sys-orch.
+No overflow, no phone, scroll-margin 70px, emerald S favicon.
