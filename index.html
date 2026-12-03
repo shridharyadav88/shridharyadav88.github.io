@@ -92,8 +92,13 @@ a:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--a
 .tl li{line-height:1.9}
 .hero{isolation:isolate}
 .card{scroll-margin-top:76px}
+.card p a,.about p a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(11,122,85,.4)}
+#tin:focus{outline:2px solid var(--mint);outline-offset:2px}
+.cta .btn{min-height:44px}
+@media(max-width:860px){.photo{justify-self:center;text-align:center}.photo .chips{justify-content:center}}
+@media(max-width:560px){#oss .card p a,.about p a{display:inline-flex;align-items:center;min-height:44px}}
 nav .wrap a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:560px){nav a.l{display:none}nav .wrap{gap:12px}}
+@media(max-width:720px){nav a.l{display:none}nav .wrap{gap:12px}}
 @media(max-width:560px){.handles a,footer .wrap a{display:inline-flex;min-height:44px;align-items:center}}
 @media(max-width:860px){.stat,.stat:first-child{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}.stat:first-child{border-top:0}}
 @media(min-width:561px){.sub b{white-space:nowrap}}
@@ -189,9 +194,9 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <h2>Three systems, not nine repos.</h2>
 <p class="lead">Problem → decision → tradeoff → outcome. No demo-ware.</p>
 <div class="grid3">
-<div class="card" id="sys-rag"><span class="ghost">01</span><div class="tag">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p>Pure-vector recall broke on long case files, so I chose hybrid Pinecone dense + ES BM25 with neural rerank — trading a little latency for large recall gains — plus sentence-level citations.</p><p class="out"><b>Outcome:</b> +~30% relevance; every answer traceable to source.</p></div>
-<div class="card" id="sys-review"><span class="ghost">02</span><div class="tag">Agents · 10 stages</div><h3>Agentic contract review</h3><p>Ten stages from clause extraction to redline, role-locked so the agent never negotiates against our own side — QA self-correction with human escalation on low confidence.</p><p class="out"><b>Outcome:</b> court-ready redlines with controlled risk. Tradeoff is throughput: role-lock + human review slow edge cases to keep risk down.</p></div>
-<div class="card" id="sys-orch"><span class="ghost">03</span><div class="tag">Reliability · Cost</div><h3>Provider orchestration</h3><p>To cut provider-related failures, I built ratio-based routing with automatic fallback across OpenAI / Anthropic / Google / OSS — tiered models + prompt caching, per-request token tracing.</p><p class="out"><b>Outcome:</b> −~90% provider failures, −~25% spend — unit economics visible per customer.</p></div>
+<div class="card" id="sys-rag"><span class="ghost">01</span><div class="tag">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p><b>Problem:</b> pure-vector recall broke on long case files.</p><p><b>Decision:</b> hybrid Pinecone dense + ES BM25 with neural rerank, plus sentence-level citations.</p><p><b>Tradeoff:</b> one extra retrieval pass per query in exchange for large recall gains.</p><p class="out"><b>Outcome:</b> +~30% relevance; every answer traceable to source.</p></div>
+<div class="card" id="sys-review"><span class="ghost">02</span><div class="tag">Agents · 10 stages</div><h3>Agentic contract review</h3><p><b>Problem:</b> human review of every clause doesn't scale across large matters.</p><p><b>Decision:</b> ten stages from extraction to redline, role-locked so the agent never negotiates against our own side, with QA self-correction and human escalation on low confidence.</p><p><b>Tradeoff:</b> role-lock + human review slow edge cases to keep risk down.</p><p class="out"><b>Outcome:</b> court-ready redlines with controlled risk.</p></div>
+<div class="card" id="sys-orch"><span class="ghost">03</span><div class="tag">Reliability · Cost</div><h3>Provider orchestration</h3><p><b>Problem:</b> any single provider can fail or throttle mid-matter.</p><p><b>Decision:</b> ratio-based routing with automatic fallback across OpenAI / Anthropic / Google / OSS — tiered models + prompt caching, per-request token tracing.</p><p><b>Tradeoff:</b> more integrations to maintain, and hard queries cost more than cached repeats.</p><p class="out"><b>Outcome:</b> −~90% provider failures, −~25% spend — unit economics visible per customer.</p></div>
 </div>
 </section>
 
@@ -259,11 +264,11 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 
 <footer><div class="wrap">
 <span class="big">Let's ship something reliable.</span>
-<span><a href="Resume_Shridhar_Yadav.pdf">Resume PDF</a> · <a href="https://github.com/shridharyadav88">GitHub</a> · <a href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · v14</span>
+<span><a href="Resume_Shridhar_Yadav.pdf" download>Resume PDF</a>> · <a href="https://github.com/shridharyadav88">GitHub</a> · <a href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · v15</span>
 </div></footer>
 <script>
 const tin=document.getElementById('tin'),tout=document.getElementById('tout');
-const ans={whoami:'Principal AI Engineer — 15+ yrs, production RAG + agents + evals. Turing (now) · ex-VetoAI/LTIMindtree.',systems:'1) Grounded RAG +30% 2) 10-stage contract review 3) Fallback chains −90% fails, −25% cost.',evals:'judge harness median-of-N + golden sets + OCR gates + per-request cost tracing.',oss:'task-router · perf-gate · advanced-rag-gepa-optimization → github.com/shridharyadav88',contact:'shridhar.yadav88@gmail.com · linkedin.com/in/shridharyadav · github.com/shridharyadav88'};
+const ans={whoami:'Principal AI Engineer — 15+ yrs, production RAG + agents + evals. Turing (now) · ex-VetoAI/LTIMindtree.',systems:'1) Grounded RAG +30% 2) 10-stage contract review 3) Fallback chains −~90% fails, −~25% cost.',evals:'judge harness median-of-N + golden sets + OCR gates + per-request cost tracing.',oss:'task-router · perf-gate · advanced-rag-gepa-optimization → github.com/shridharyadav88',contact:'shridhar.yadav88@gmail.com · linkedin.com/in/shridharyadav · github.com/shridharyadav88'};
 tin.addEventListener('keydown',e=>{if(e.key==='Enter'){const raw=tin.value;const k=raw.trim().toLowerCase();const p1=document.createElement('div');p1.textContent='› '+raw;tout.appendChild(p1);const p2=document.createElement('div');p2.textContent=ans[k]||'try: whoami | systems | evals | oss | contact';tout.appendChild(p2);tin.value='';}});
 </script>
 </body>
