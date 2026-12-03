@@ -4,141 +4,203 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shridhar Yadav — Principal AI Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#171717;--muted:#4d4d4d;--faint:#666;--line:rgba(0,0,0,.08) 0px 0px 0px 1px;--card-shadow:rgba(0,0,0,.08) 0px 0px 0px 1px,rgba(0,0,0,.04) 0px 2px 2px,#fafafa 0px 0px 0px 1px;--blue:#0a72ef;--pink:#de1d8d;--red:#ff5b4f;--pill:#ebf5ff;--pilltx:#0068d6}
-*{box-sizing:border-box}body{font-family:'Geist',system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;background:#fff;box-shadow:var(--line);z-index:10}
-nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
-nav a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
-nav .sp{flex:1}.btn{background:var(--ink);color:#fff;padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--line)}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;padding:72px 0 48px;align-items:center}
-@media(max-width:800px){.hero{grid-template-columns:1fr}}
-.pill{display:inline-block;background:var(--pill);color:var(--pilltx);border-radius:9999px;padding:2px 10px;font-size:12px;font-weight:500}
-h1{font-size:48px;font-weight:600;line-height:1.05;letter-spacing:-2.4px;margin:16px 0 8px}
-.sub{font-size:20px;color:var(--muted);line-height:1.6}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
-.metric{background:#fff;box-shadow:var(--card-shadow);border-radius:8px;padding:16px}
-.metric b{font-size:28px;font-weight:600;letter-spacing:-1px;display:block}
-.metric span{font-size:13px;color:var(--faint)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.hero img{width:100%;max-width:340px;border-radius:12px;box-shadow:var(--card-shadow);display:block}
-.cap{font-size:12px;color:var(--faint);margin-top:8px}
-section{padding:48px 0;border-top:1px solid #ebebeb}
-h2{font-size:32px;font-weight:600;letter-spacing:-1.28px;margin:0 0 8px}
-.lead{color:var(--muted);font-size:18px;margin:0 0 24px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:800px){.grid3{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}}
-.card{background:#fff;box-shadow:var(--card-shadow);border-radius:8px;padding:20px}
-.card h3{font-size:20px;font-weight:600;margin:0 0 8px;letter-spacing:-.5px}
-.card p{font-size:15px;color:var(--muted);margin:0 0 10px}
-.tag{font-family:'Geist Mono',monospace;font-size:12px;text-transform:uppercase;color:var(--faint)}
+:root{
+--paper:#F7F6F2; --card:#FFFFFF; --ink:#101418; --muted:#4B5563; --faint:#8A8F98;
+--accent:#0B7A55; --accent-deep:#083F2E; --mint:#6EE7B7; --amber:#D97706;
+--line:rgba(16,20,24,.1) 0px 0px 0px 1px;
+--card-shadow:rgba(16,20,24,.1) 0px 0px 0px 1px,rgba(16,20,24,.06) 0px 12px 28px -12px;
+--dark:#0C1310;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Geist',system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 .mono{font-family:'Geist Mono',monospace}
-.term{background:#0a0a0a;color:#e6e6e6;border-radius:12px;padding:20px;font-family:'Geist Mono',monospace;font-size:14px;line-height:1.6}
-.term .g{color:#7dd87d}.term .b{color:#7aa2ff}.term input{background:transparent;border:0;color:#fff;font:inherit;width:70%;outline:0}
-ul.tight{margin:8px 0;padding-left:20px;color:var(--muted);font-size:15px}
-.about{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
-@media(max-width:800px){.about{grid-template-columns:1fr}}
-.about img{width:100%;border-radius:12px;box-shadow:var(--card-shadow)}
-footer{padding:32px 0 64px;color:var(--faint);font-size:14px}
-a{color:#0072f5}
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(16,20,24,.1)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand em{font-style:normal;color:var(--accent)}
+nav a.l{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+nav a.l:hover{color:var(--ink)}
+nav .sp{flex:1}
+.btn{background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--accent-deep)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--line)}
+.btn.ghost:hover{box-shadow:0 0 0 2px var(--accent)}
+.btn.acc{background:var(--accent);color:#fff}
+.btn.acc:hover{background:var(--accent-deep)}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(560px 300px at 85% 10%, rgba(11,122,85,.14), transparent 70%),
+ repeating-linear-gradient(0deg, rgba(16,20,24,.045) 0 1px, transparent 1px 56px),
+ repeating-linear-gradient(90deg, rgba(16,20,24,.045) 0 1px, transparent 1px 56px),
+ var(--paper);}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding:64px 28px 0;align-items:start}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12.5px;font-weight:500;color:var(--accent-deep);background:#fff;border:1px solid rgba(11,122,85,.35);border-radius:9999px;padding:5px 14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(11,122,85,.15)}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.01em;margin:18px 0 6px}
+h1 .ac{color:var(--accent);position:relative;white-space:nowrap}
+h1 .ac::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(11,122,85,.18);z-index:-1}
+.role{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 10px}
+.sub{font-size:17.5px;color:var(--muted);max-width:34em;margin:0 0 22px}
+.sub b{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.handles{font-family:'Geist Mono',monospace;font-size:13px;color:var(--muted)}
+.handles a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(11,122,85,.4)}
+.photo{position:relative;justify-self:end;width:100%;max-width:320px}
+.photo img{width:100%;border-radius:16px;display:block;box-shadow:8px 8px 0 var(--accent), var(--card-shadow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-family:'Geist Mono',monospace;font-size:12px;background:var(--ink);color:#fff;border-radius:9999px;padding:4px 12px}
+.chip.alt{background:#fff;color:var(--accent-deep);box-shadow:var(--line)}
+/* PROOF BAND */
+.band{background:var(--dark);color:#fff;margin-top:48px}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-top:0;padding-bottom:0}
+@media(max-width:860px){.band .wrap{grid-template-columns:1fr}}
+.stat{padding:30px 28px;border-left:1px solid rgba(255,255,255,.1)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .n{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(40px,4.5vw,58px);line-height:1;color:var(--mint);letter-spacing:-.02em}
+.stat .d{font-size:14px;color:#C7CFD6;margin-top:8px;max-width:26em}
+/* SECTIONS */
+section{padding:64px 0 8px}
+.kicker{font-family:'Geist Mono',monospace;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:'Fraunces',serif;font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.01em;margin:8px 0}
+.lead{color:var(--muted);font-size:17.5px;margin:0 0 26px;max-width:44em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:var(--card-shadow);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.card .ghost{position:absolute;top:6px;right:14px;font-family:'Fraunces',serif;font-weight:700;font-size:56px;color:rgba(16,20,24,.06);line-height:1}
+.card h3{font-size:19px;font-weight:600;margin:2px 0 8px}
+.card p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.card .out{font-size:14.5px;color:var(--ink);background:rgba(11,122,85,.08);border-radius:8px;padding:8px 12px;margin:0}
+.tag{font-family:'Geist Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-deep)}
+/* TERMINAL + EVALS */
+.eval{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media(max-width:860px){.eval{grid-template-columns:1fr}}
+ul.tight{margin:0;padding:18px 18px 18px 36px;color:var(--muted);font-size:15px;background:var(--card);box-shadow:var(--card-shadow);border-radius:14px}
+ul.tight li{margin-bottom:10px}
+ul.tight b{color:var(--ink)}
+.term{background:#0A0F0C;color:#E8EDE9;border-radius:14px;padding:22px;font-family:'Geist Mono',monospace;font-size:13.5px;line-height:1.7;box-shadow:var(--card-shadow)}
+.term .g{color:#7dd87d}.term .b{color:#7aa2ff}
+.term input{background:transparent;border:0;color:#fff;font:inherit;width:65%;outline:0}
+/* TIMELINE */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 22px 28px;border-left:2px solid rgba(11,122,85,.3);margin-left:8px}
+.tl li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl b{font-size:16px}.tl .w{color:var(--accent-deep);font-weight:600;font-size:14px}.tl p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+/* ABOUT */
+.about{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start;background:var(--card);box-shadow:var(--card-shadow);border-radius:18px;padding:32px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about img{width:100%;border-radius:14px;display:block}
+footer{background:var(--dark);color:#C7CFD6;margin-top:64px}
+footer .wrap{padding-top:36px;padding-bottom:40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--mint);text-decoration:none}
+footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-<a href="#" style="font-weight:600">SY.</a>
-<a href="#systems">Systems</a><a href="#evals">Evals</a><a href="#oss">OSS</a><a href="#exp">Experience</a><a href="#about">About</a>
+<a class="brand" href="#">S<em>.</em>Yadav</a>
+<a class="l" href="#systems">Systems</a><a class="l" href="#evals">Evals</a><a class="l" href="#oss">OSS</a><a class="l" href="#exp">Experience</a><a class="l" href="#about">About</a>
 <span class="sp"></span>
 <a class="btn" href="Resume_Shridhar_Yadav.pdf" download>Resume</a>
 </div></nav>
 
-<div class="wrap hero">
+<header class="hero"><div class="wrap">
 <div>
-<span class="pill">Principal AI Engineer · Production GenAI</span>
-<h1>Shridhar Yadav</h1>
-<p class="sub">15+ yrs in IT. I turn LLM demos into <b>reliable, measurable, cost-controlled</b> systems — RAG, multi-agent LangGraph, document-AI — with evals, fallback reliability, and cost observability baked in.</p>
-<div class="metrics">
-<div class="metric"><b>+~30%</b><span>relevance lift on long legal docs (hybrid retrieval + rerank + citations)</span></div>
-<div class="metric"><b>−90%</b><span>provider-related failures (orchestration + fallback chains)</span></div>
-<div class="metric"><b>−25%</b><span>inference spend (tiered routing + prompt caching)</span></div>
-</div>
+<span class="status"><span class="dot"></span>OPEN TO PRINCIPAL ROLES · PUNE / REMOTE</span>
+<h1>Shridhar <span class="ac">Yadav</span></h1>
+<p class="role">Principal AI Engineer — production GenAI, not demos.</p>
+<p class="sub">15+ yrs in IT. I turn LLM features into <b>reliable, measurable, cost-controlled</b> systems — RAG, multi-agent LangGraph, document-AI — with evals, fallback reliability, and cost observability baked in from day one.</p>
 <div class="cta">
-<a class="btn" href="Resume_Shridhar_Yadav.pdf" download>Download Resume</a>
-<a class="btn ghost" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a>
-<a class="btn ghost" href="https://github.com/shridharyadav88">GitHub</a>
+<a class="btn acc" href="Resume_Shridhar_Yadav.pdf" download>Download Resume</a>
 <a class="btn ghost" href="mailto:shridhar.yadav88@gmail.com">Email me</a>
+<a class="btn ghost" href="https://github.com/shridharyadav88">GitHub</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a>
 </div>
-<p class="cap mono">Pune, India · AWS ML Specialty · MS UTD 2016</p>
+<p class="handles">shridhar.yadav88@gmail.com · github.com/shridharyadav88 · Pune, India</p>
 </div>
-<div>
+<div class="photo">
 <img src="hero.jpg" alt="Shridhar Yadav professional headshot">
-<p class="cap">Hero: studio portrait. About section uses casual shot.</p>
+<div class="chips"><span class="chip">Turing · now</span><span class="chip alt">ex-VetoAI</span><span class="chip alt">AWS ML Specialty</span></div>
 </div>
 </div>
+<div class="band"><div class="wrap">
+<div class="stat"><div class="n">+~30%</div><div class="d">relevance lift on long legal docs — hybrid retrieval + rerank + sentence citations</div></div>
+<div class="stat"><div class="n">−90%</div><div class="d">provider-related failures — orchestration + automatic fallback chains</div></div>
+<div class="stat"><div class="n">−25%</div><div class="d">inference spend — tiered routing + prompt caching + per-request tracing</div></div>
+</div></div>
+</header>
 
 <div class="wrap">
 <section id="systems">
-<div class="tag">Develop → Preview → Ship</div>
-<h2>3 systems that prove Principal bar</h2>
+<div class="kicker">01 · Systems that prove Principal bar</div>
+<h2>Three systems, not nine repos.</h2>
 <p class="lead">Problem → decision → tradeoff → outcome. No demo-ware.</p>
 <div class="grid3">
-<div class="card"><div class="tag" style="color:var(--blue)">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p>Hybrid Pinecone dense + ES BM25, neural rerank, sentence-level citations over large case files.</p><p><b>Why:</b> long docs need recall + precision + traceability. <b>Outcome:</b> +~30% relevance, every answer cited.</p></div>
-<div class="card"><div class="tag" style="color:var(--pink)">Agents · 10 stages</div><h3>Agentic contract review</h3><p>Clause extract → playbook compare → risk score → redline → QA self-correct, human escalation, role-locked.</p><p><b>Why:</b> never negotiate against your own side. <b>Outcome:</b> court-ready redlines, controlled risk.</p></div>
-<div class="card"><div class="tag" style="color:var(--red)">Reliability · Cost</div><h3>Provider orchestration</h3><p>Ratio-based routing, automatic fallbacks across OpenAI/Anthropic/Google/OSS, tiered models + caching + per-request tracing.</p><p><b>Outcome:</b> −90% failures, −25% spend, unit economics visible.</p></div>
+<div class="card"><span class="ghost">01</span><div class="tag">RAG · LangGraph</div><h3>Grounded legal RAG</h3><p>Hybrid Pinecone dense + ES BM25, neural rerank, sentence-level citations over large case files.</p><p class="out"><b>Why:</b> long docs need recall + precision + traceability. <b>Outcome:</b> +~30% relevance, every answer cited.</p></div>
+<div class="card"><span class="ghost">02</span><div class="tag">Agents · 10 stages</div><h3>Agentic contract review</h3><p>Clause extract → playbook compare → risk score → redline → QA self-correct, human escalation, role-locked.</p><p class="out"><b>Why:</b> never negotiate against your own side. <b>Outcome:</b> court-ready redlines, controlled risk.</p></div>
+<div class="card"><span class="ghost">03</span><div class="tag">Reliability · Cost</div><h3>Provider orchestration</h3><p>Ratio-based routing, automatic fallbacks across OpenAI / Anthropic / Google / OSS, tiered models + caching + per-request tracing.</p><p class="out"><b>Outcome:</b> −90% failures, −25% spend, unit economics visible.</p></div>
 </div>
 </section>
 
 <section id="evals">
-<h2>Evals &amp; reliability standard</h2>
-<p class="lead">What I set on every team: evaluation-first, observable, cost-aware.</p>
-<div class="card">
+<div class="kicker">02 · Evals &amp; reliability standard</div>
+<h2>The standard I set on every team.</h2>
+<p class="lead">Evaluation-first, observable, cost-aware. Try it live:</p>
+<div class="eval">
 <ul class="tight">
-<li>LLM-as-judge harness with <b>median-of-N self-consistency</b> + baseline diffing — quality as regression-tested metric</li>
-<li>Golden datasets + OCR quality gates + hallucination-detection (observe/enforce) before downstream</li>
-<li>Vision-LLM OCR → semantic HTML; glossary pipeline (regex-first, LLM fallback) for multi-lingual consistency</li>
-<li>Per-transaction tracing + token accounting per request/customer; A2A Word add-in (a2a-sdk, SSE, skill routing)</li>
-<li>HTML→DOCX/PDF court-ready engine; cloud-agnostic storage (AWS→GCP migration)</li>
+<li><b>LLM-as-judge harness</b> with median-of-N self-consistency + baseline diffing — quality as a regression-tested metric</li>
+<li><b>Golden datasets + OCR quality gates</b> + hallucination-detection (observe/enforce) before anything downstream</li>
+<li><b>Vision-LLM OCR → semantic HTML;</b> glossary pipeline (regex-first, LLM fallback) for multi-lingual consistency</li>
+<li><b>Per-transaction tracing + token accounting</b> per request/customer; A2A Word add-in (a2a-sdk, SSE, skill routing)</li>
+<li><b>HTML→DOCX/PDF court-ready engine;</b> cloud-agnostic storage (AWS→GCP migration)</li>
 </ul>
-</div>
-<div style="height:16px"></div>
 <div class="term" id="term">shridhar@principal:~$ <span class="b">try: whoami | systems | evals</span><br><span class="g">→ type a command below + Enter (whoami, systems, evals, oss, contact)</span><br><span id="tout"></span><span>› </span><input id="tin" placeholder="whoami"></div>
+</div>
 </section>
 
 <section id="oss">
-<h2>Open source — the 3 that matter</h2>
-<p class="lead">Agents + evals + cost. The rest (2019 Kaggle/SAS) stays off this page.</p>
+<div class="kicker">03 · Open source</div>
+<h2>The three that matter.</h2>
+<p class="lead">Agents + evals + cost. The 2019 Kaggle/SAS work stays off this page.</p>
 <div class="grid3">
-<div class="card"><h3>task-router</h3><p>Python agent skill router. Hands-on with the routing pattern I use in production.</p><a href="https://github.com/shridharyadav88/task-router">github →</a></div>
-<div class="card"><h3>perf-gate</h3><p>Big-O profiling + corrective loops for AI coding agents.</p><a href="https://github.com/shridharyadav88/perf-gate">github →</a></div>
-<div class="card"><h3>advanced-rag-gepa-optimization</h3><p>RAG + GEPA prompt optimization on local Ollama models.</p><a href="https://github.com/shridharyadav88/advanced-rag-gepa-optimization">github →</a></div>
+<div class="card"><span class="ghost">★</span><div class="tag">Python</div><h3>task-router</h3><p>Agent skill router — the routing pattern I use in production.</p><p><a href="https://github.com/shridharyadav88/task-router">github →</a></p></div>
+<div class="card"><span class="ghost">★</span><div class="tag">Python</div><h3>perf-gate</h3><p>Big-O profiling + corrective loops for AI coding agents.</p><p><a href="https://github.com/shridharyadav88/perf-gate">github →</a></p></div>
+<div class="card"><span class="ghost">★</span><div class="tag">RAG · GEPA</div><h3>advanced-rag-gepa-optimization</h3><p>RAG + GEPA prompt optimization on local Ollama models.</p><p><a href="https://github.com/shridharyadav88/advanced-rag-gepa-optimization">github →</a></p></div>
 </div>
 </section>
 
 <section id="exp">
-<h2>Experience</h2>
-<p class="lead">Condensed. Full detail in resume.</p>
-<ul class="tight">
-<li><b>Forward Deployed AI Engineer, Turing</b> (Aug 2026–Present) — interview pipelines, coding challenges, scoring rubrics, eval consistency</li>
-<li><b>AI/ML Engineering Manager, VetoAI</b> (Mar 2025–Jul 2026) — owned GenAI for legal research/drafting/translation/contract review (LangChain/LangGraph, multi-provider)</li>
-<li><b>Senior Specialist – Data Science | Gen AI, LTIMindtree</b> (Dec 2023–Mar 2025) — enterprise RAG (Azure OpenAI + AI Search), +3–4% correctness, cost-aware routing</li>
-<li><b>Senior Lead Data Scientist, CDK Global</b> (2022–2023) — custom LLM, defect triage + LIME explainability, price model MAPE 14%</li>
-<li><b>2010–2021:</b> Mancorp (OCR 78%), Cognizant, SCI, Tech Mahindra, Infosys — ML/DS foundations</li>
-<li><b>Education:</b> MS ITM (BI &amp; Analytics), UT Dallas 2016 · BE IT, Pune 2010 · <b>AWS ML Specialty</b> 2023 · 1st place Tesco Marketing Effectiveness</li>
+<div class="kicker">04 · Experience</div>
+<h2>Condensed. Full detail in the resume.</h2>
+<ul class="tl">
+<li><b>Forward Deployed AI Engineer, Turing</b> <span class="w">— Aug 2026–Present</span><p>Interview pipelines, coding challenges, scoring rubrics, eval consistency.</p></li>
+<li><b>AI/ML Engineering Manager, VetoAI</b> <span class="w">— Mar 2025–Jul 2026</span><p>Owned GenAI for legal research, drafting, translation, contract review (LangChain/LangGraph, multi-provider).</p></li>
+<li><b>Senior Specialist – Data Science | GenAI, LTIMindtree</b> <span class="w">— Dec 2023–Mar 2025</span><p>Enterprise RAG (Azure OpenAI + AI Search), +3–4% correctness, cost-aware routing.</p></li>
+<li><b>Senior Lead Data Scientist, CDK Global</b> <span class="w">— 2022–2023</span><p>Custom LLM, defect triage + LIME explainability, price model MAPE 14%.</p></li>
+<li><b>2010–2021: Mancorp · Cognizant · SCI · Tech Mahindra · Infosys</b><p>ML/DS foundations — OCR 78%, call-avoidance models, analytics pipelines.</p></li>
+<li><b>Education &amp; certs</b><p>MS ITM (BI &amp; Analytics), UT Dallas 2016 · BE IT, Pune 2010 · AWS ML Specialty 2023 · 1st place, Tesco Marketing Effectiveness.</p></li>
 </ul>
 </section>
 
 <section id="about">
-<h2>About</h2>
-<div class="about">
+<div class="kicker">05 · About</div>
+<h2>A human, not a headcount.</h2>
+<div class="about" style="margin-top:20px">
 <img src="about.jpg" alt="Shridhar casual">
-<div><p class="lead" style="font-size:17px">Pune-based. I lead GenAI from prototype to production: standards, mentoring, cross-team delivery. I write evals before features, trace every token, and mentor engineers to do the same.</p><p><a href="https://www.linkedin.com/in/shridharyadav/">linkedin.com/in/shridharyadav</a> · <a href="https://github.com/shridharyadav88">github.com/shridharyadav88</a> · shridhar.yadav88@gmail.com</p></div>
+<div><p class="lead">Pune-based. I lead GenAI from prototype to production: standards, mentoring, cross-team delivery. I write evals before features, trace every token, and mentor engineers to do the same.</p><p><a href="https://www.linkedin.com/in/shridharyadav/">linkedin.com/in/shridharyadav</a> · <a href="https://github.com/shridharyadav88">github.com/shridharyadav88</a> · shridhar.yadav88@gmail.com</p></div>
 </div>
 </section>
-
-<footer>© 2026 Shridhar Yadav · Built as v1 one-pager for Principal AI Engineer job hunt · <a href="Resume_Shridhar_Yadav.pdf">Resume PDF</a></footer>
 </div>
+
+<footer><div class="wrap">
+<span class="big">Let's ship something reliable.</span>
+<span><a href="Resume_Shridhar_Yadav.pdf">Resume PDF</a> · © 2026 Shridhar Yadav · v2 council-built</span>
+</div></footer>
 <script>
 const tin=document.getElementById('tin'),tout=document.getElementById('tout');
 const ans={whoami:'Principal AI Engineer — 15+ yrs, production RAG + agents + evals. Turing (now) · ex-VetoAI/LTIMindtree.',systems:'1) Grounded RAG +30% 2) 10-stage contract review 3) Fallback chains −90% fails, −25% cost.',evals:'judge harness median-of-N + golden sets + OCR gates + per-request cost tracing.',oss:'task-router · perf-gate · advanced-rag-gepa-optimization → github.com/shridharyadav88',contact:'shridhar.yadav88@gmail.com · linkedin.com/in/shridharyadav · github.com/shridharyadav88'};
