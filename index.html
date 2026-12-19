@@ -225,7 +225,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 <li><b>Per-transaction tracing + token accounting</b> per request/customer; A2A Word add-in (a2a-sdk, SSE, skill routing)</li>
 <li><b>HTML→DOCX/PDF court-ready engine;</b> cloud-agnostic storage (AWS to GCP migration)</li>
 </ul>
-<div class="term" id="term">shridhar@principal:~$ <span class="b">try: whoami | systems | evals</span><br><span class="g">→ live demo: ask about my systems, evals, OSS or contact. Try:</span><br><span id="tout"></span><span>› </span><input id="tin" placeholder="whoami" aria-label="Terminal command. Try whoami, systems, evals, oss, or contact."></div>
+<div class="term" id="term">shridhar@principal:~$ <span class="b">try: whoami | systems | evals</span><br><span class="g">→ live demo: ask about my systems, evals, OSS or contact. Try:</span><br><span id="tout"></span><span>› </span><input id="tin" placeholder="whoami" aria-label="Terminal command. Try whoami, systems, evals, oss, writing, or contact."></div>
 </div>
 </section>
 
@@ -252,8 +252,22 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 </div>
 </section>
 
+<section id="writing">
+<div class="kicker">05 · Writing</div>
+<h2>Notes from the build.</h2>
+<p class="lead">Articles and launch notes — first published on LinkedIn, reposted here.</p>
+<!-- Reposting a new article: copy the card below, swap img/title/dek/url (one card per article). -->
+<div class="card" style="max-width:560px">
+<img src="assets/scoreboard.jpg" alt="Scoreboard: slop.md scores 70/100 against good.md at 13/100" style="width:100%;height:auto;border-radius:10px;margin-bottom:16px">
+<div class="tag">LinkedIn · Dec 2026</div>
+<h3>Grade AI slop with zero AI</h3>
+<p>Why I built a deterministic scorer for the AI web — content, visual, copy, craft — and what a 56.8-point gap proves.</p>
+<p><a href="https://www.linkedin.com/in/shridharyadav/">Read on LinkedIn →</a></p>
+</div>
+</section>
+
 <section id="exp">
-<div class="kicker">05 · Experience</div>
+<div class="kicker">06 · Experience</div>
 <h2>Condensed. Full detail in the resume.</h2>
 <ul class="tl">
 <li><img class="logo" src="assets/logos/turing.ico" alt="Turing logo"><b>Forward Deployed AI Engineer, Turing</b> <span class="w">— Aug 2026–Present</span><p>Interview pipelines, coding challenges, scoring rubrics, eval consistency.</p></li>
@@ -266,7 +280,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 </section>
 
 <section id="relocate">
-<div class="kicker">06 · Mobility</div>
+<div class="kicker">07 · Mobility</div>
 <h2>I'll relocate. Visa-ready.</h2>
 <p class="lead">I'm in Pune now and I'll move for the right offer. I track employer-sponsored routes per country.</p>
 <div class="grid3">
@@ -278,7 +292,7 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 </section>
 
 <section id="about">
-<div class="kicker">07 · About</div>
+<div class="kicker">08 · About</div>
 <h2>A human, not a headcount.</h2>
 <div class="about bio" style="margin-top:20px">
 <img src="about.jpg" alt="Shridhar casual">
@@ -289,12 +303,12 @@ footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
 
 <footer><div class="wrap">
 <span class="big">Let's ship something reliable.</span>
-<span><a href="Resume_Shridhar_Yadav.pdf" download>Resume PDF</a> · <a rel="me" href="https://github.com/shridharyadav88">GitHub</a> · <a rel="me" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · <time datetime="2026-12-03">Updated December 3, 2026</time> · v35</span>
+<span><a href="Resume_Shridhar_Yadav.pdf" download>Resume PDF</a> · <a rel="me" href="https://github.com/shridharyadav88">GitHub</a> · <a rel="me" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav · <time datetime="2026-12-16">Updated December 16, 2026</time> · v36</span>
 <span class="colophon">Iterated 35 times — every number traceable to the resume.</span>
 </div></footer>
 <script>
 const tin=document.getElementById('tin'),tout=document.getElementById('tout');
-const ans={whoami:'Principal AI Engineer: 15+ yrs, production RAG + agents + evals. Turing (now) · ex-VetoAI/LTIMindtree.',systems:'1) Grounded RAG +30% 2) 10-stage contract review 3) Fallback chains −~90% fails, −~25% cost.',evals:'judge harness median-of-N + golden sets + OCR gates + per-request cost tracing.',oss:'task-router · perf-gate · advanced-rag-gepa-optimization → github.com/shridharyadav88',contact:'shridhar.yadav88@gmail.com · linkedin.com/in/shridharyadav · github.com/shridharyadav88'};
+const ans={whoami:'Principal AI Engineer: 15+ yrs, production RAG + agents + evals. Turing (now) · ex-VetoAI/LTIMindtree.',systems:'1) Grounded RAG +30% 2) 10-stage contract review 3) Fallback chains −~90% fails, −~25% cost.',evals:'judge harness median-of-N + golden sets + OCR gates + per-request cost tracing.',oss:'task-router · perf-gate · advanced-rag-gepa-optimization → github.com/shridharyadav88',writing:'Grade AI slop with zero AI — ai-slop-scorer launch note (Dec 2026). See the Writing section.',contact:'shridhar.yadav88@gmail.com · linkedin.com/in/shridharyadav · github.com/shridharyadav88'};
 tin.addEventListener('keydown',e=>{if(e.key==='Enter'){const raw=tin.value;const k=raw.trim().toLowerCase();const p1=document.createElement('div');p1.textContent='› '+raw;tout.appendChild(p1);const p2=document.createElement('div');p2.textContent=ans[k]||'try: whoami | systems | evals | oss | contact';tout.appendChild(p2);tin.value='';}});
 </script>
 </body>
