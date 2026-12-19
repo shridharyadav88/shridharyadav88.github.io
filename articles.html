@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles — Shridhar Yadav</title>
+<meta name="description" content="Articles and launch notes by Shridhar Yadav, reposted from LinkedIn.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--paper:#F7F6F2; --card:#FFFFFF; --ink:#101418; --muted:#4B5563; --faint:#8A8F98;
+--accent:#0B7A55; --accent-deep:#083F2E; --mint:#6EE7B7; --amber:#D97706;
+--line:rgba(16,20,24,.1) 0px 0px 0px 1px;
+--card-shadow:rgba(16,20,24,.1) 0px 0px 0px 1px,rgba(16,20,24,.06) 0px 12px 28px -12px;
+--dark:#0C1310;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Geist',system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.mono{font-family:'Geist Mono',monospace}
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(16,20,24,.1)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand em{font-style:normal;color:var(--accent)}
+nav a.l{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+nav a.l:hover{color:var(--ink)}
+nav .sp{flex:1}
+.btn{background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--accent-deep)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--line)}
+.btn.ghost:hover{box-shadow:0 0 0 2px var(--accent)}
+.btn.acc{background:var(--accent);color:#fff}
+.btn.acc:hover{background:var(--accent-deep)}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:
+ radial-gradient(560px 300px at 85% 10%, rgba(11,122,85,.14), transparent 70%),
+ repeating-linear-gradient(0deg, rgba(16,20,24,.045) 0 1px, transparent 1px 56px),
+ repeating-linear-gradient(90deg, rgba(16,20,24,.045) 0 1px, transparent 1px 56px),
+ var(--paper);}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding:64px 28px 0;align-items:start}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:12.5px;font-weight:500;color:var(--accent-deep);background:#fff;border:1px solid rgba(11,122,85,.35);border-radius:9999px;padding:5px 14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(11,122,85,.15)}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.01em;margin:18px 0 6px}
+h1 .ac{color:var(--accent);position:relative;white-space:nowrap}
+h1 .ac::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(11,122,85,.18);z-index:-1}
+.role{font-size:19px;font-weight:600;color:var(--ink);margin:0 0 10px}
+.sub{font-size:17.5px;color:var(--muted);max-width:34em;margin:0 0 22px}
+.sub b{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.handles{font-family:'Geist Mono',monospace;font-size:13px;color:var(--muted)}
+.handles a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(11,122,85,.4)}
+.photo{position:relative;justify-self:end;width:100%;max-width:320px}
+.photo img{width:100%;border-radius:16px;display:block;box-shadow:8px 8px 0 var(--accent), var(--card-shadow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-family:'Geist Mono',monospace;font-size:12px;background:var(--ink);color:#fff;border-radius:9999px;padding:4px 12px}
+.chip.alt{background:#fff;color:var(--accent-deep);box-shadow:var(--line)}
+/* PROOF BAND */
+.band{background:var(--dark);color:#fff;margin-top:48px}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-top:0;padding-bottom:0}
+@media(max-width:860px){.band .wrap{grid-template-columns:1fr}}
+.stat{padding:30px 28px;border-left:1px solid rgba(255,255,255,.1)}
+.stat:first-child{border-left:0;padding-left:0}
+a.stat{display:block;color:inherit;text-decoration:none}
+a.stat:hover .n{color:#fff}
+.stat .own{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.proofline{font-size:12.5px;color:var(--accent-deep);margin:0 0 12px}
+.stat .n{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(40px,4.5vw,58px);line-height:1;color:var(--mint);letter-spacing:-.02em}
+.stat .d{font-size:14px;color:#C7CFD6;margin-top:8px;max-width:26em}
+/* SECTIONS */
+section{padding:64px 0 8px;scroll-margin-top:70px}
+::selection{background:rgba(11,122,85,.22)}
+a:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
+.logo{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin:0 8px 0 0;background:#fff;box-shadow:var(--line);object-fit:contain;padding:2px;box-sizing:border-box}
+.logo-fb{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;vertical-align:middle}
+.co{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;line-height:30px;margin:0 6px 2px 0;vertical-align:middle}
+.co .logo{margin:0}
+.logo-wide{height:20px;width:auto;vertical-align:middle}
+.tl li{line-height:1.9}
+.hero{isolation:isolate}
+.card{scroll-margin-top:76px}
+.card p a,.about p a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(11,122,85,.4)}
+#tin:focus{outline:2px solid var(--mint);outline-offset:2px}
+.cta .btn{min-height:44px}
+@media(max-width:860px){.photo{justify-self:center;text-align:center}.photo .chips{justify-content:center}}
+@media(max-width:560px){#oss .card p a,.about p a{display:inline-flex;align-items:center;min-height:44px}}
+nav .wrap a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){nav a.l{display:none}nav .wrap{gap:12px}}
+@media(max-width:560px){.handles a,footer .wrap a{display:inline-flex;min-height:44px;align-items:center}}
+@media(max-width:860px){.stat,.stat:first-child{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}.stat:first-child{border-top:0}}
+@media(min-width:561px){.sub b{white-space:nowrap}}
+.kicker{font-family:'Geist Mono',monospace;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:'Fraunces',serif;font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.01em;margin:8px 0}
+.lead{color:var(--muted);font-size:17.5px;margin:0 0 26px;max-width:44em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#oss .grid3{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){#oss .grid3{grid-template-columns:1fr}}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);box-shadow:var(--card-shadow);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.card .ghost{position:absolute;top:6px;right:14px;font-family:'Fraunces',serif;font-weight:700;font-size:56px;color:rgba(16,20,24,.06);line-height:1}
+.card h3{font-size:19px;font-weight:600;margin:2px 0 8px}
+.card p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.card .out{font-size:14.5px;color:var(--ink);background:rgba(11,122,85,.08);border-radius:8px;padding:8px 12px;margin:0}
+.tag{font-family:'Geist Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-deep)}
+/* TERMINAL + EVALS */
+.eval{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media(max-width:860px){.eval{grid-template-columns:1fr}}
+ul.tight{margin:0;padding:18px 18px 18px 36px;color:var(--muted);font-size:15px;background:var(--card);box-shadow:var(--card-shadow);border-radius:14px}
+ul.tight li{margin-bottom:10px}
+ul.tight b{color:var(--ink)}
+.term{background:#0A0F0C;color:#E8EDE9;border-radius:14px;padding:22px;font-family:'Geist Mono',monospace;font-size:13.5px;line-height:1.7;box-shadow:var(--card-shadow);overflow-wrap:anywhere}
+.term .g{color:#7dd87d}.term .b{color:#7aa2ff}
+.term input{background:transparent;border:0;color:#fff;font:inherit;width:65%;outline:0}
+/* SCOPE */
+.scope{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:860px){.scope{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.scope{grid-template-columns:1fr}}
+.scope .card{padding:20px}
+/* TIMELINE */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 22px 28px;border-left:2px solid rgba(11,122,85,.3);margin-left:8px}
+.tl li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl b{font-size:16px}.tl .w{color:var(--accent-deep);font-weight:600;font-size:14px}.tl p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+/* ABOUT */
+.about{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start;background:var(--card);box-shadow:var(--card-shadow);border-radius:18px;padding:32px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about img{width:100%;border-radius:14px;display:block}
+footer{background:var(--dark);color:#C7CFD6;margin-top:64px}
+footer .wrap{padding-top:36px;padding-bottom:40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--mint);text-decoration:none}
+footer .big{font-family:'Fraunces',serif;font-size:26px;color:#fff}
+:root{color-scheme:light}
+.colophon{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+#about{position:relative}
+.about.bio{position:relative;overflow:hidden}
+.about.bio:after{content:"";position:absolute;right:-120px;bottom:-50px;width:560px;height:320px;background:url('assets/og-contour.jpg') no-repeat right bottom/cover;opacity:.7;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+#about .kicker,#about h2,#about .about>div,#about .about>img{position:relative;z-index:1}
+@media(max-width:860px){.about.bio:after{width:380px;height:220px;right:-110px;bottom:-30px;opacity:.65}}
+.herodoodle{width:56px;height:auto;margin-top:16px;transform:rotate(-4deg);opacity:.92;display:block}
+.ghosticon{position:absolute;top:14px;right:14px;width:26px;height:26px;color:rgba(16,20,24,.18)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ nav,.term,.cta,.photo,.about img{display:none}
+ body{background:#fff;color:#000}
+ .band{background:#fff;border-top:2px solid #000;border-bottom:2px solid #000}
+ .band a,.stat .d,.stat .n{color:#000}
+ a{color:#000}
+ a[href^="http"]:after{content:" (" attr(href) ")";font-size:11px}
+ .card,.eval{break-inside:avoid}
+}
+.article-body{max-width:720px}
+.article-body p{font-size:19px;line-height:1.75;color:var(--ink);margin:0 0 22px}
+.article-body h2{font-family:'Fraunces',serif;font-size:44px;line-height:1.1;margin:18px 0 8px}
+.alist{list-style:none;padding:0;margin:26px 0 8px}
+.alist li{border:1px solid rgba(16,20,24,.12);background:var(--card);border-radius:12px;padding:18px 22px;margin-bottom:14px}
+.alist a{color:var(--ink);text-decoration:none;font-weight:600;font-size:19px}
+.alist a:hover{color:var(--accent-deep)}
+.alist .when{color:var(--muted);font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="index.html">Shridhar <em>Yadav</em></a>
+<a class="l" href="index.html#systems">Systems</a>
+<a class="l" href="index.html#oss">Open source</a>
+<a class="l" href="index.html#exp">Experience</a>
+<span class="sp"></span>
+<a class="btn ghost" href="Resume_Shridhar_Yadav.pdf" download>Download Resume</a>
+</div></nav>
+<div class="wrap">
+<h1 style="font-size:56px;margin:44px 0 6px">Articles</h1>
+<p class="lead" style="max-width:640px">Launch notes and build stories — first published on LinkedIn, reposted here in full.</p>
+
+<ul class="alist">
+<li><a href="#grade-ai-slop-with-zero-ai">Grade AI slop with zero AI</a><div class="when">Dec 2026 · ai-slop-scorer launch</div></li>
+<!-- TO ADD AN ARTICLE: add an <li> here, then copy the <article> block below and change id, title, date and body. -->
+</ul>
+
+<!-- ARTICLE START: copy this whole <article> block for each new repost. -->
+<article id="grade-ai-slop-with-zero-ai" style="margin-top:40px;border-top:3px solid var(--ink);padding-top:34px">
+<img src="assets/article-grade-ai-slop.jpg" alt="Grade AI slop with zero AI — scorecard poster: slop.md 70.0 vs good.md 13.2, 56.8-point gap" style="width:100%;max-width:640px;height:auto;border-radius:12px;border:1px solid rgba(16,20,24,.12);margin-bottom:28px">
+<div class="tag">LinkedIn · Dec 2026 · Reposted here</div>
+<h2>Grade AI slop with zero AI</h2>
+<div class="article-body">
+<p>You open five tabs to research something and all five say nothing. Confidently, at length, with sparkles. Every article reads like the same article. Every SaaS landing page is the same purple gradient, the same three cards, the same &quot;trusted by&quot; logo strip.</p>
+<p>That numb feeling has a name: AI slop. It buries real work. If you write something genuinely good, it drowns in a sea of generated sameness. If you&#x27;re trying to learn, you can&#x27;t tell signal from filler anymore.</p>
+<p>I got tired of arguing about whether AI wrote something. Wrong question. Nobody cares who wrote it. They care about one thing: is it worth reading? So I built a scorer that measures that instead.</p>
+<p>ai-slop-scorer grades any web page on four axes, lower is cleaner on all of them. Give it a URL or a saved HTML page and it flags what to review before you publish, from repetitive copy to buttons that go nowhere. Deterministic: no LLM calls, no network, pure stdlib Python:</p>
+<p><strong>CONTENT (WASS: Website AI Slop Score, 0-100):</strong> originality, factual accuracy, information density, demonstrated expertise, research and citations, repetitiveness, generic AI phrasing, SEO manipulation, authorship, editorial quality.</p>
+<p><strong>DESIGN (VASS: Visual AI Slop Score, Clean/Mild/Heavy):</strong> default font stacks, gradient text and aurora blobs, glassmorphism and glow shadows, centered heroes with eyebrow pills, identical icon-card grids, bento walls, gradient-letter avatars, fake testimonials, stat banners, FAQ accordions, template section order.</p>
+<p><strong>COPY (CASS: Copy AI Slop Score, Clean/Mild/Heavy):</strong> buzzword density, &quot;not just X&quot; antithesis, filler openers, essay closers, rule-of-three tricolons, &quot;whether you&#x27;re X or Y&quot;, emoji bullets, leaked chatbot markup, fake-bold unicode, unfilled placeholders.</p>
+<p><strong>CRAFT (CRFT: Craft, Clean/Needs work/Failing):</strong> missing viewport, disabled zoom, dead href=&quot;#&quot; CTAs, generic &quot;Learn more&quot; labels, stripped focus rings, grey-on-color text, hidden content, wide body tracking.</p>
+<p>Content scores come from offline proxy signals (claim counts vs citation signals, phrase hits, link checks), not live fact-checking.</p>
+<p>Scores on clean and slop-heavy test examples: content 13.2 vs 70.0, visual Clean 0 vs Heavy 100, copy Clean 0 vs Heavy 34, craft Clean 0 vs Failing 75. The repo&#x27;s own README scored WASS 44 on its first self-run, 21.8 after I added a real byline and linked the evidence. Audit trail is published.</p>
+<p>pip install ai-slop-scorer, then grade https://your-page --out report/ (or a saved HTML file). You get all four scores plus the worst-first fix list. Repo + validation report in the comments. Run it on your landing page and post your score.</p>
+</div>
+<p style="color:var(--muted);font-size:15px;margin-top:8px">Originally published on <a href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a>.</p>
+</article>
+<!-- ARTICLE END -->
+</div>
+<footer><div class="wrap">
+<span class="big">Let's ship something reliable.</span>
+<span><a href="Resume_Shridhar_Yadav.pdf" download>Resume PDF</a> · <a rel="me" href="https://github.com/shridharyadav88">GitHub</a> · <a rel="me" href="https://www.linkedin.com/in/shridharyadav/">LinkedIn</a> · <a href="mailto:shridhar.yadav88@gmail.com">Email</a> · © 2026 Shridhar Yadav</span>
+</div></footer>
+</body>
+</html>
